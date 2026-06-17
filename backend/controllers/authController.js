@@ -19,7 +19,7 @@ const generateToken = (id) => {
  */
 const register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, adminInviteCode } = req.body;
 
     // Check if user exists
     const userExists = await User.findOne({ email });
@@ -27,16 +27,27 @@ const register = async (req, res) => {
       return res.status(400).json({ message: 'User already exists' });
     }
 
+    // Only grant admin role when a valid invite code is provided — never from client-supplied role field
+    let role = 'worker';
+    if (adminInviteCode) {
+      const validCode = process.env.ADMIN_INVITE_CODE;
+      if (!validCode || adminInviteCode !== validCode) {
+        return res.status(403).json({ message: 'Invalid admin setup code. Contact Tishbite Digital for access.' });
+      }
+      role = 'admin';
+    }
+
     // Create user
     const user = await User.create({
       name,
       email,
       password,
-      role: role || 'worker'
+      role,
     });
 
     if (user) {
-      res.status(201).json({        _id: user._id,
+      res.status(201).json({
+        _id: user._id,
         name: user.name,
         email: user.email,
         role: user.role,

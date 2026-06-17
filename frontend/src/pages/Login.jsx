@@ -77,7 +77,7 @@ const Login = () => {
         </div>
 
         <p className="mb-0 opacity-50" style={{ fontSize: '0.85rem' }}>
-          &copy; {new Date().getFullYear()} ToolTrack
+          &copy; {new Date().getFullYear()} ToolTrack &mdash; A Tishbite Digital Product
         </p>
       </div>
 

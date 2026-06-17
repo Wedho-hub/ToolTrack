@@ -77,9 +77,34 @@ const deleteUser = async (req, res) => {
   }
 };
 
+/**
+ * @desc    Create user (admin-provisioned)
+ * @route   POST /api/users
+ * @access  Private/Admin
+ */
+const createUser = async (req, res) => {
+  try {
+    const { name, email, password, role } = req.body;
+
+    const userExists = await User.findOne({ email });
+    if (userExists) {
+      return res.status(400).json({ success: false, message: 'A user with this email already exists' });
+    }
+
+    await User.create({ name, email, password: password || 'ChangeMe123!', role: role || 'worker' });
+    const safeUser = await User.findOne({ email }).select('-password');
+
+    res.status(201).json({ success: true, user: safeUser });
+  } catch (error) {
+    console.error('Error creating user:', error);
+    res.status(500).json({ success: false, message: 'Failed to create user' });
+  }
+};
+
 export default {
   getUsers,
   getUserById,
+  createUser,
   updateUser,
   deleteUser
 };

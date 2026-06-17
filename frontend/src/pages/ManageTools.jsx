@@ -216,7 +216,7 @@ const ManageTools = () => {
 
         {/* ── PENDING RETURNS PANEL ── */}
         {pendingReturns.length > 0 && (
-          <div className="card border-0 shadow-sm mb-5" style={{ borderRadius: '1rem', border: '2px solid #0ea5e9' }}>
+          <div className="card shadow-sm mb-5" style={{ borderRadius: '1rem', border: '2px solid #0ea5e9' }}>
             <div className="card-header border-0 d-flex align-items-center gap-2 px-4 py-3"
               style={{ background: 'linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%)', borderRadius: '1rem 1rem 0 0' }}>
               <i className="bi bi-hourglass-split fs-5 text-white"></i>

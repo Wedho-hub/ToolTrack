@@ -23,7 +23,7 @@ const EnhancedDashboard = () => {
 
   const handleReturn = async (toolId) => {
     try {
-      await toolsAPI.return(toolId);
+      await toolsAPI.requestReturn(toolId);
       fetchDashboardData();
       toast.success('Tool returned successfully');
     } catch (error) {
@@ -38,7 +38,7 @@ const EnhancedDashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
-      const response = await toolsAPI.getAllTools();
+      const response = await toolsAPI.getAll();
       const tools = response.data.tools;
       
       // Calculate statistics

@@ -66,6 +66,16 @@ const Navbar = () => {
                 </button>
               </li>
             )}
+            {user?.role === 'admin' && (
+              <li className="nav-item">
+                <button
+                  className={`nav-link btn btn-link text-decoration-none ${isActive('/manage-users')}`}
+                  onClick={() => { navigate('/manage-users'); setMenuOpen(false); }}
+                >
+                  <i className="bi bi-people me-1"></i>Manage Users
+                </button>
+              </li>
+            )}
           </ul>
 
           <div className="d-flex align-items-center gap-2">

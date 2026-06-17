@@ -9,8 +9,9 @@ const Register = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'worker',
   });
+  const [adminInviteCode, setAdminInviteCode] = useState('');
+  const [showAdminCode, setShowAdminCode] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -41,12 +42,15 @@ const Register = () => {
     }
     setLoading(true);
     try {
-      const response = await authAPI.register({
+      const payload = {
         name: formData.name,
         email: formData.email,
         password: formData.password,
-        role: formData.role,
-      });
+      };
+      if (adminInviteCode.trim()) {
+        payload.adminInviteCode = adminInviteCode.trim();
+      }
+      const response = await authAPI.register(payload);
       login(response.data.token, response.data);
       setSuccess(true);
       setTimeout(() => navigate('/dashboard'), 1400);
@@ -86,13 +90,13 @@ const Register = () => {
             Get started in<br />under a minute.
           </h2>
           <p className="opacity-80 mb-5" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
-            Create your account and start managing your tool inventory immediately. No credit card required.
+            Join ToolTrack and start managing your organization's tool inventory with real-time visibility and full accountability.
           </p>
           <div className="d-flex flex-column gap-3">
             {[
-              ['bi-person-fill', 'Admin role: full control over tools and users'],
-              ['bi-person-badge', 'Worker role: view and return assigned tools'],
-              ['bi-lock-fill', 'JWT-secured authentication from day one'],
+              ['bi-tools', 'Complete tool inventory with real-time availability'],
+              ['bi-shield-check', 'Secure access for admins and field workers'],
+              ['bi-building', 'Sold and supported by Tishbite Digital'],
             ].map(([icon, text], i) => (
               <div key={text} className={`d-flex align-items-center gap-2 fade-in-up stagger-${i + 1}`} style={{ opacity: 0.9 }}>
                 <i className={`bi ${icon}`} style={{ color: '#93c5fd', flexShrink: 0 }}></i>
@@ -111,7 +115,7 @@ const Register = () => {
         </div>
 
         <p className="mb-0 opacity-50" style={{ fontSize: '0.85rem' }}>
-          &copy; {new Date().getFullYear()} ToolTrack
+          &copy; {new Date().getFullYear()} ToolTrack &mdash; A Tishbite Digital Product
         </p>
       </div>
 
@@ -178,47 +182,12 @@ const Register = () => {
                         className={`form-control form-control-lg ${formData.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) ? 'field-valid' : ''}`}
                         id="email"
                         name="email"
-                        placeholder="you@example.com"
+                        placeholder="you@company.com"
                         value={formData.email}
                         onChange={handleChange}
                         required
                         style={{ borderRadius: '0.75rem' }}
                       />
-                    </div>
-
-                    <div className="mb-3">
-                      <label htmlFor="role" className="form-label fw-semibold" style={{ fontSize: '0.875rem' }}>Role</label>
-                      <div className="d-flex gap-2">
-                        {['worker', 'admin'].map(r => (
-                          <label
-                            key={r}
-                            className="flex-fill d-flex align-items-center gap-2 p-3 rounded-3 border"
-                            style={{
-                              cursor: 'pointer',
-                              borderColor: formData.role === r ? '#2563eb' : '#e2e8f0',
-                              background: formData.role === r ? '#dbeafe' : '#fff',
-                              transition: 'all 0.15s',
-                            }}
-                          >
-                            <input
-                              type="radio"
-                              name="role"
-                              value={r}
-                              checked={formData.role === r}
-                              onChange={handleChange}
-                              className="d-none"
-                            />
-                            <i className={`bi ${r === 'admin' ? 'bi-shield-lock' : 'bi-person'}`}
-                              style={{ color: formData.role === r ? '#2563eb' : '#64748b' }}></i>
-                            <div>
-                              <div className="fw-semibold text-capitalize" style={{ fontSize: '0.85rem' }}>{r}</div>
-                              <div className="text-muted" style={{ fontSize: '0.75rem' }}>
-                                {r === 'admin' ? 'Full access' : 'View & return'}
-                              </div>
-                            </div>
-                          </label>
-                        ))}
-                      </div>
                     </div>
 
                     <div className="mb-3">
@@ -297,6 +266,40 @@ const Register = () => {
                         <><i className="bi bi-person-plus me-2"></i>Create Account</>
                       )}
                     </button>
+
+                    {/* Admin setup code — collapsed by default */}
+                    <div className="mt-4 pt-3 border-top">
+                      <button
+                        type="button"
+                        className="btn btn-link text-muted text-decoration-none p-0 d-flex align-items-center gap-1"
+                        style={{ fontSize: '0.85rem' }}
+                        onClick={() => setShowAdminCode(!showAdminCode)}
+                      >
+                        <i className={`bi bi-chevron-${showAdminCode ? 'up' : 'down'}`}></i>
+                        Setting up as an organization admin?
+                      </button>
+                      {showAdminCode && (
+                        <div className="mt-3 fade-in-up">
+                          <label className="form-label fw-semibold" style={{ fontSize: '0.875rem' }}>
+                            Admin Setup Code
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter code provided by Tishbite Digital"
+                            value={adminInviteCode}
+                            onChange={e => setAdminInviteCode(e.target.value)}
+                            style={{ borderRadius: '0.75rem' }}
+                          />
+                          <small className="text-muted d-block mt-1">
+                            <i className="bi bi-info-circle me-1"></i>
+                            Contact{' '}
+                            <a href="mailto:wilfordmtikwiri@gmail.com" className="text-primary">Tishbite Digital</a>
+                            {' '}to get your organization's admin access code.
+                          </small>
+                        </div>
+                      )}
+                    </div>
                   </form>
 
                   <p className="text-center mt-4 mb-0 text-muted" style={{ fontSize: '0.9rem' }}>

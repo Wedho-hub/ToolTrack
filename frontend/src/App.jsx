@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import ManageTools from './pages/ManageTools';
+import ManageUsers from './pages/ManageUsers';
 import AddEditTool from './pages/AddEditTool';
 import ViewTools from './pages/ViewTools';
 import Welcome from './pages/Welcome';
@@ -32,6 +33,9 @@ function App() {
           } />
           <Route path="/manage-tools" element={
             <ProtectedRoute requiredRole="admin"><ManageTools /></ProtectedRoute>
+          } />
+          <Route path="/manage-users" element={
+            <ProtectedRoute requiredRole="admin"><ManageUsers /></ProtectedRoute>
           } />
           <Route path="/manage-tools/add" element={
             <ProtectedRoute requiredRole="admin"><AddEditTool /></ProtectedRoute>

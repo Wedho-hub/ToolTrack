@@ -90,6 +90,7 @@ export const toolsAPI = {
 export const usersAPI = {
   getAll: () => API.get('/users'),
   getById: (id) => API.get(`/users/${id}`),
+  create: (userData) => API.post('/users', userData),
   update: (id, userData) => API.put(`/users/${id}`, userData),
   delete: (id) => API.delete(`/users/${id}`),
 };
