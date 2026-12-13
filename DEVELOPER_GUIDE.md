@@ -1,6 +1,6 @@
 # ToolTrack — Developer Guide
 
-**Stack:** MongoDB · Express · React 18 · Node.js (MERN)  
+**Stack:** MongoDB · Express 5 · React 19 · Node.js (MERN)  
 **Repository:** https://github.com/Wedho-hub/ToolTrack  
 **Live backend:** https://tooltrack.onrender.com  
 **Live frontend:** https://tooltracking.netlify.app
@@ -38,7 +38,7 @@ Express REST API (Node.js on Render)
 MongoDB Atlas (cloud cluster)
 ```
 
-The frontend is a single-page application built with React 18 and Vite. It communicates exclusively through a JSON REST API. Authentication is stateless — the browser stores a JWT in `localStorage` and sends it on every request via an Axios interceptor.
+The frontend is a single-page application built with React 19 and Vite. It communicates exclusively through a JSON REST API. Authentication is stateless — the browser stores a JWT in `localStorage` and sends it on every request via an Axios interceptor.
 
 The backend is a standard Express application using ES module syntax (`import`/`export`). All business logic is in controllers; routes are thin wrappers. Mongoose models enforce schema validation at the ODM level.
 
@@ -128,7 +128,7 @@ ToolTrack/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+ (22 LTS recommended)
 - npm 9+
 - A MongoDB instance (local or [MongoDB Atlas free tier](https://www.mongodb.com/atlas))
 
@@ -175,14 +175,22 @@ cd frontend && npm run dev     # Vite HMR, runs on :5173
 
 Open [http://localhost:5173](http://localhost:5173).
 
-### Step 5 — Seed an admin account
+### Step 5 — Load demo data
 
 ```bash
-curl -s -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Admin","email":"admin@demo.com","password":"admin123","role":"admin"}' \
-  | python -m json.tool
+cd backend && npm run seed
 ```
+
+This loads a demo team of 8 users and 26 tools, with live assignments, pending return requests and a damaged item, so every screen has data to show. Every demo account uses the password `Demo@1234`:
+
+| Role | Email |
+|---|---|
+| Admin | `admin@tooltrack.demo` |
+| Worker | `worker@tooltrack.demo` |
+
+You can re-run it at any time. It only replaces its own records (users on the `@tooltrack.demo` domain and the seeded tool names), and leaves everything else alone.
+
+To create a real admin instead, set `ADMIN_INVITE_CODE` in `backend/.env` and enter that code on the Register page.
 
 ---
 
@@ -196,6 +204,7 @@ curl -s -X POST http://localhost:5000/api/auth/register \
 | `JWT_SECRET` | Yes | Secret key for signing JWTs. Use at least 64 random characters in production. |
 | `FRONTEND_URL` | Yes | Deployed frontend URL — added to the CORS allowlist |
 | `PORT` | No | Server port (default: 5000) |
+| `ADMIN_INVITE_CODE` | No | Code that lets someone register as an admin. If it isn't set, everyone registers as a worker. |
 | `NODE_ENV` | No | Set to `production` on Render to suppress dev error stacks |
 
 ### Frontend (`frontend/.env` / `frontend/.env.production`)

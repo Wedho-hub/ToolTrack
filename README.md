@@ -38,8 +38,8 @@ Most teams track tools on spreadsheets — or not at all. ToolTrack replaces tha
 ## Tech Stack
 
 ### Frontend
-- **React 18** with Vite — fast dev server and optimized production builds
-- **React Router v6** — client-side routing with protected routes
+- **React 19** with Vite — fast dev server and optimized production builds
+- **React Router v7** — client-side routing with protected routes
 - **Bootstrap 5** — responsive grid and utility classes
 - **Axios** — HTTP client with request/response interceptors
 - **Context API** — lightweight global auth state
@@ -146,7 +146,7 @@ DELETE /api/users/:id        Delete user       [admin]
 ## Getting Started (Local)
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.19+ (22 LTS recommended)
 - MongoDB (local) or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
 
 ### 1 — Clone and install
@@ -191,15 +191,22 @@ cd frontend && npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
-### 4 — Create your first admin
+### 4 — Load demo data
 
 ```bash
-curl -s -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Admin","email":"admin@demo.com","password":"admin123","role":"admin"}'
+cd backend && npm run seed
 ```
 
-Or use the Register page and select **Admin** role.
+This loads a demo team of 8 users and 26 tools, with live assignments, pending return requests and a damaged item, so every screen has data to show. Every demo account uses the password `Demo@1234`:
+
+| Role | Email |
+|---|---|
+| Admin | `admin@tooltrack.demo` |
+| Worker | `worker@tooltrack.demo` |
+
+You can re-run it at any time. It only replaces its own records (users on the `@tooltrack.demo` domain and the seeded tool names), and leaves everything else alone.
+
+To create a real admin instead, set `ADMIN_INVITE_CODE` in `backend/.env` and enter that code on the Register page.
 
 ---
 
