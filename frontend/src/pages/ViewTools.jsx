@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { toolsAPI } from '../../api';
 import Navbar from '../components/Navbar';
 
@@ -24,7 +23,6 @@ const ViewTools = () => {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchTools = async () => {

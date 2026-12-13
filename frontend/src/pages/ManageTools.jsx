@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/useAuth';
 import { toolsAPI, usersAPI } from '../../api';
 import Navbar from '../components/Navbar';
 
@@ -39,35 +39,30 @@ const ManageTools = () => {
     if (user && user.role !== 'admin') navigate('/dashboard');
   }, [user, navigate]);
 
+  const showToast = useCallback((message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 4000);
+  }, []);
+
+  const fetchTools = useCallback(() => (
+    toolsAPI.getAll()
+      .then((response) => setTools(response.data.tools))
+      .catch(() => showToast('Failed to load tools.', 'danger'))
+      .finally(() => setLoadingTools(false))
+  ), [showToast]);
+
+  const fetchUsers = useCallback(() => (
+    usersAPI.getAll()
+      .then((response) => setUsers(response.data.users))
+      .catch(() => { /* non-fatal */ })
+  ), []);
+
   useEffect(() => {
     if (!loading) {
       fetchTools();
       fetchUsers();
     }
-  }, [loading]);
-
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 4000);
-  };
-
-  const fetchTools = async () => {
-    try {
-      const response = await toolsAPI.getAll();
-      setTools(response.data.tools);
-    } catch {
-      showToast('Failed to load tools.', 'danger');
-    } finally {
-      setLoadingTools(false);
-    }
-  };
-
-  const fetchUsers = async () => {
-    try {
-      const response = await usersAPI.getAll();
-      setUsers(response.data.users);
-    } catch { /* non-fatal */ }
-  };
+  }, [loading, fetchTools, fetchUsers]);
 
   const handleDelete = async (id, name) => {
     if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return;

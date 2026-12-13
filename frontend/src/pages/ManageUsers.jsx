@@ -15,20 +15,18 @@ const ManageUsers = () => {
   const [addForm, setAddForm] = useState({ name: '', email: '', password: '', role: 'worker' });
 
   useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const res = await usersAPI.getAll();
+        setUsers(res.data.users || []);
+      } catch {
+        setError('Failed to load users. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchUsers();
   }, []);
-
-  const fetchUsers = async () => {
-    try {
-      setLoading(true);
-      const res = await usersAPI.getAll();
-      setUsers(res.data.users || []);
-    } catch {
-      setError('Failed to load users. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleDelete = async (id) => {
     setDeleting(id);

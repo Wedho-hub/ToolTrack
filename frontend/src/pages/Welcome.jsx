@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/useAuth';
 
 const features = [
   {
@@ -164,7 +164,7 @@ const Welcome = () => {
               </div>
               <div className="p-4" style={{ background: '#f8fafc' }}>
                 <div className="row g-3 mb-3">
-                  {[['12', 'Total Tools', '#2563eb', '#dbeafe'], ['8', 'Available', '#059669', '#d1fae5'], ['3', 'In Use', '#d97706', '#fef9c3']].map(([v, l, c, bg]) => (
+                  {[['12', 'Total Tools', '#2563eb'], ['8', 'Available', '#059669'], ['3', 'In Use', '#d97706']].map(([v, l, c]) => (
                     <div key={l} className="col-4">
                       <div className="card border-0 shadow-sm text-center py-2">
                         <div className="fw-black fs-3" style={{ color: c }}>{v}</div>
@@ -249,7 +249,7 @@ const Welcome = () => {
             </p>
           </div>
           <div className="row g-4 justify-content-center">
-            {steps.map(({ step, title, desc }, i) => (
+            {steps.map(({ step, title, desc }) => (
               <div key={step} className="col-md-4">
                 <div className="text-center">
                   <div className="d-inline-flex align-items-center justify-content-center rounded-circle mb-4 fw-black fs-4"

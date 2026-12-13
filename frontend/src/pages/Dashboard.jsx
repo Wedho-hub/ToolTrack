@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/useAuth';
 import { toolsAPI } from '../../api';
 import Navbar from '../components/Navbar';
 
@@ -35,20 +35,16 @@ const Dashboard = () => {
   const [toast, setToast] = useState(null);
   const navigate = useNavigate();
 
+  const fetchTools = useCallback(() => (
+    toolsAPI.getMyTools()
+      .then((response) => setTools(response.data.tools))
+      .catch(() => setTools([]))
+      .finally(() => setLoadingTools(false))
+  ), []);
+
   useEffect(() => {
     if (!loading) fetchTools();
-  }, [loading]);
-
-  const fetchTools = async () => {
-    try {
-      const response = await toolsAPI.getMyTools();
-      setTools(response.data.tools);
-    } catch {
-      setTools([]);
-    } finally {
-      setLoadingTools(false);
-    }
-  };
+  }, [loading, fetchTools]);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });

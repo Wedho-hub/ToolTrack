@@ -10,7 +10,6 @@ const getApiUrl = () => {
   // In production, prefer the environment variable. Normalize so it ends with '/api'
   const raw = import.meta.env.VITE_API_URL || '';
   if (!raw) {
-    // eslint-disable-next-line no-console
     console.warn('[api] VITE_API_URL is not set. Falling back to http://localhost:5000/api — update Netlify/hosting env var to your backend URL');
     return 'http://localhost:5000/api';
   }
