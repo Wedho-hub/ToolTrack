@@ -45,7 +45,7 @@ node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 | Root directory | `backend` |
 | Build command | `npm install` |
 | Start command | `node server.js` |
-| Node version | 18 or higher |
+| Node version | 22 (minimum 20.19) |
 
 ### Verify backend is running
 
@@ -77,7 +77,7 @@ Set in **Netlify dashboard → Site → Environment variables**:
 | Base directory | `frontend` |
 | Build command | `npm run build` |
 | Publish directory | `frontend/dist` |
-| Node version | 18 |
+| Node version | 22 (minimum 20.19; set `NODE_VERSION=22` if Netlify's default is older) |
 
 ### SPA routing
 

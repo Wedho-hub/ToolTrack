@@ -9,7 +9,7 @@ import toolRoutes from './routes/toolRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ quiet: true });
 
 // Validate required environment variables
 const requiredEnvVars = ['MONGO_URI'];
@@ -89,8 +89,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
-app.use('*', (req, res) => {
+// 404 handler (Express 5 no longer accepts a bare '*' path)
+app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
 });
 

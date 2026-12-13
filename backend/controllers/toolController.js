@@ -61,7 +61,7 @@ const getMyTools = async (req, res) => {
  */
 const createTool = async (req, res) => {
   try {
-    const { name, description, category, quantity, location, condition, imageUrl } = req.body;
+    const { name, description, category, quantity, location, condition, imageUrl } = req.body ?? {};
     const tool = new Tool({
       name,
       description,
@@ -90,7 +90,7 @@ const updateTool = async (req, res) => {
     const tool = await Tool.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!tool) {
       return res.status(404).json({ success: false, message: 'Tool not found' });
@@ -127,7 +127,7 @@ const deleteTool = async (req, res) => {
  */
 const assignTool = async (req, res) => {
   try {
-    const { userId } = req.body;
+    const { userId } = req.body ?? {};
     const tool = await Tool.findById(req.params.id);
     if (!tool) {
       return res.status(404).json({ success: false, message: 'Tool not found' });
@@ -239,7 +239,7 @@ const rejectReturn = async (req, res) => {
       return res.status(400).json({ success: false, message: 'No pending return request for this tool' });
     }
 
-    const { reason } = req.body;
+    const { reason } = req.body ?? {};
 
     tool.status = 'in-use';
     tool.returnRequestedAt = null;

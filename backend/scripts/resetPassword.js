@@ -4,19 +4,18 @@
  * Usage: node resetPassword.js user@example.com NewP@ssw0rd
  *
  * This script reads MONGO_URI from backend/.env (via dotenv).
- * It safely hashes the new password with bcrypt and updates the user document.
+ * The User model's pre-save hook hashes the new password with bcrypt.
  */
 
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
+dotenv.config({ path: path.resolve(__dirname, '..', '.env'), quiet: true });
 
 // Adjust path to model relative to this script
 import User from '../models/User.js';
@@ -41,7 +40,7 @@ async function main() {
   }
 
   try {
-    await mongoose.connect(mongoUri, { useNewUrlParser: true, useUnifiedTopology: true });
+    await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB');
 
     const user = await User.findOne({ email });
@@ -50,9 +49,8 @@ async function main() {
       process.exit(1);
     }
 
-    const saltRounds = 10;
-    const hashed = await bcrypt.hash(newPassword, saltRounds);
-    user.password = hashed;
+    // The User model's pre-save hook hashes the password, so assign the plain value
+    user.password = newPassword;
     await user.save();
 
     console.log(`Password for ${email} has been reset successfully.`);

@@ -43,7 +43,7 @@ const updateUser = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).select('-password');
     
     if (!user) {
@@ -84,7 +84,7 @@ const deleteUser = async (req, res) => {
  */
 const createUser = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role } = req.body ?? {};
 
     const userExists = await User.findOne({ email });
     if (userExists) {
